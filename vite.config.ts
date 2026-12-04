@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
   base: '/kiroween/',
   test: {
-    environment: 'jsdom',
+    environment: 'node',
   },
 })
