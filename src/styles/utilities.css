@@ -1,0 +1,63 @@
+/* ─── Utility classes ─────────────────────────────────────────────────────────
+   Shared across components. Use these instead of repeating declarations.
+   All values come from theme.css tokens — no hard-coded colours or sizes.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Layout */
+.flex-col   { display: flex; flex-direction: column; }
+.flex-row   { display: flex; flex-direction: row; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-wrap  { flex-wrap: wrap; }
+
+/* Typography — font families */
+.font-serif { font-family: var(--font-serif); }
+.font-mono  { font-family: var(--font-mono); }
+
+/* Typography — colours */
+.text-parchment { color: var(--color-parchment); }
+.text-ash       { color: var(--color-ash); }
+.text-brass     { color: var(--color-brass); }
+.text-candle    { color: var(--color-candle); }
+.text-ecto      { color: var(--color-ecto); }
+.text-blood     { color: var(--color-blood); }
+
+/* Typography — tracking */
+.tracking-wide  { letter-spacing: 0.08em; }
+.tracking       { letter-spacing: 0.06em; }
+.tracking-tight { letter-spacing: 0.04em; }
+
+/* Typography — size */
+.text-xs  { font-size: 0.65rem; }
+.text-sm  { font-size: 0.75rem; }
+.text-base { font-size: 0.875rem; }
+
+/* Border radius */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+
+/* Borders using theme colours */
+.border-brass     { border: 1px solid rgba(176, 141, 87, 0.4); }
+.border-brass-dim { border: 1px solid rgba(176, 141, 87, 0.2); }
+
+/* Uppercase small label */
+.label-caps {
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Screen-reader only (single definition, used everywhere) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

@@ -1,0 +1,127 @@
+/* TelegraphKey — layout, key chrome, flame animation.
+   Shared utilities (font-serif, text-brass, text-ash, text-ecto, text-blood)
+   are applied via className in the component. */
+
+.key-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Candle flame ── */
+.flame-container {
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.flame {
+  transition: height 0.08s linear, opacity 0.15s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flame--burning {
+    animation: flicker 0.12s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    0%   { transform: scaleX(1)    skewX(0deg);  }
+    50%  { transform: scaleX(0.95) skewX(2deg);  }
+    100% { transform: scaleX(1.03) skewX(-1deg); }
+  }
+}
+
+/* ── The key ── */
+.telegraph-key {
+  min-width: min(280px, 55vw);
+  min-height: 120px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--color-brass);
+  background: linear-gradient(180deg, #2c2416 0%, #1a1510 100%);
+  color: var(--color-parchment);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.07s, box-shadow 0.07s, background 0.07s;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(176, 141, 87, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Brass reflection strip */
+.telegraph-key::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.6), transparent);
+  border-radius: 2px;
+}
+
+.telegraph-key--down {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.8),
+    inset 0 2px 6px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, #1a1510 0%, #251d14 100%);
+  border-color: var(--color-candle);
+}
+
+.telegraph-key:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* key-label → .font-serif .text-brass  (up) / .text-candle  (down) in JSX */
+.key-label {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-brass);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+.telegraph-key--down .key-label {
+  color: var(--color-candle);
+}
+
+/* key-hint → .text-xs .text-ash .tracking-wide  in JSX */
+.key-hint {
+  font-size: 0.65rem;
+  color: var(--color-ash);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ── Instruction line below key ── */
+/* key-instructions → .text-sm .text-ash .tracking-tight  in JSX */
+.key-instructions {
+  font-size: 0.72rem;
+  color: var(--color-ash);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* prosign-hint → .font-mono .text-ecto  in JSX */
+.prosign-hint       { font-family: var(--font-mono); color: var(--color-ecto); }
+/* prosign-hint--erase → .text-blood  in JSX */
+.prosign-hint--erase { color: var(--color-blood); }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .telegraph-key {
+    min-height: 44vh;
+    min-width: 85vw;
+    font-size: 1.5rem;
+  }
+}

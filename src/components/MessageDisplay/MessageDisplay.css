@@ -1,0 +1,47 @@
+/* MessageDisplay — layout + sizing only.
+   font-mono, text-ash, text-candle, text-blood → utilities.css */
+
+.message-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(176, 141, 87, 0.4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  min-height: 4rem;
+}
+
+.message-text {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--color-parchment);
+  letter-spacing: 0.06em;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* .message-placeholder  → add .text-ash .font-serif in JSX */
+.message-placeholder {
+  color: var(--color-ash);
+  font-style: italic;
+}
+
+/* .current-pattern      → add .font-mono .text-candle in JSX */
+.current-pattern {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-candle);
+}
+
+/* .pattern-label        → add .text-ash in JSX */
+.pattern-label {
+  color: var(--color-ash);
+}
+
+/* .speech-unavailable   → add .text-blood .text-sm in JSX */
+.speech-unavailable {
+  font-size: 0.75rem;
+  color: var(--color-blood);
+  margin-top: 0.25rem;
+}

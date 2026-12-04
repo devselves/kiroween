@@ -1,0 +1,81 @@
+/* Settings — layout and control chrome.
+   .text-ash, .font-mono, .text-candle, .text-parchment,
+   .rounded-sm, .rounded-md, .tracking-wide → utilities.css */
+
+.settings-panel {
+  font-size: 0.8rem;
+  color: var(--color-ash);
+}
+
+.settings-toggle {
+  background: none;
+  border: 1px solid rgba(176, 141, 87, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--color-ash);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition: color 0.15s, border-color 0.15s;
+}
+.settings-toggle:hover {
+  color: var(--color-parchment);
+  border-color: var(--color-brass);
+}
+.settings-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(176, 141, 87, 0.2);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* .setting-row → .flex-col  in JSX */
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+/* .setting-row--check → .flex-row  in JSX */
+.setting-row--check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* .setting-label → .flex-between .text-parchment  in JSX */
+.setting-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-parchment);
+}
+
+/* .setting-value → .font-mono .text-sm .text-candle  in JSX */
+.setting-value {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-candle);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-brass);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-brass);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}

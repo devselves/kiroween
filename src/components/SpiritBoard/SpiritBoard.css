@@ -1,0 +1,118 @@
+/* SpiritBoard — layout, board-specific chrome, and the glow animation.
+   Shared typography/colour utilities live in utilities.css. */
+
+.spirit-board {
+  position: relative;
+  border: 2px solid var(--color-brass);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem 0.75rem;
+  background: radial-gradient(ellipse at 50% 0%, #1a1520 0%, var(--color-void) 70%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ── Prosign corners ── */
+.board-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  top: 0.6rem;
+}
+.board-corner--tl { left: 0.75rem; }
+.board-corner--tr { right: 0.75rem; }
+
+/* corner-label → .label-caps .text-ecto  in JSX */
+.corner-label {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: var(--color-ecto);
+}
+/* corner-code  → .font-mono .text-xs .text-ash  in JSX */
+.corner-code {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-ash);
+}
+
+/* ── Letter / digit grids ── */
+.board-letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 2rem;
+}
+.board-digits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+/* ── Individual cell ── */
+.board-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.2rem;
+  padding: 0.2rem 0.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+/* board-letter → .font-serif .text-brass  in JSX */
+.board-letter {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--color-brass);
+}
+/* board-morse  → .font-mono .text-ash  in JSX */
+.board-morse {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--color-ash);
+  letter-spacing: 0.05em;
+}
+
+/* ── Active / lit letter ── */
+.board-cell--active {
+  border-color: var(--color-ecto);
+  background: rgba(124, 245, 176, 0.12);
+}
+.board-cell--active .board-letter {
+  color: var(--color-ecto);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board-cell--active {
+    animation: letterGlow 0.6s ease-out forwards;
+  }
+  @keyframes letterGlow {
+    0%   { background: rgba(124, 245, 176, 0.35); }
+    100% { background: rgba(124, 245, 176, 0.12); }
+  }
+}
+
+/* ── Message footer ── */
+.board-message {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-parchment);
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0;
+  border-top: 1px solid rgba(176, 141, 87, 0.3);
+  min-height: 1.6rem;
+  word-break: break-word;
+}
+/* board-message--empty → .text-ash  in JSX */
+.board-message--empty {
+  color: var(--color-ash);
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run core tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs vitest on every save inside src/core/ to keep the pure Morse logic green",
+      "matcher": "src/core/.*\\\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/irfanali/Projects/Hackathon/kiroween && npm test 2>&1 | tail -20",
+        "timeout": 30
+      }
+    }
+  ]
+}

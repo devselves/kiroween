@@ -1,0 +1,19 @@
+/* Design tokens – Victorian séance meets telegraph office */
+:root {
+  --color-void: #0d0b10;
+  --color-parchment: #efe6d2;
+  --color-ash: #9a8f80;
+  --color-brass: #b08d57;
+  --color-candle: #f2a93b;
+  --color-ecto: #7cf5b0;
+  --color-blood: #e0505a;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --focus-ring: 0 0 0 3px var(--color-candle);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
